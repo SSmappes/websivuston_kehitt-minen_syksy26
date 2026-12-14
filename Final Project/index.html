@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111313">
+    <meta name="description" content="A welcoming corner of the internet for thoughtful character discussions, fan theories, and story analysis.">
+    <title>Character Club — Talk about the characters you love</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="wordmark" href="#" aria-label="Character Club home">
+            <span class="wordmark-icon" aria-hidden="true">✳</span>
+            <span>character<span class="wordmark-light">club</span></span>
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+            <a class="nav-link active" href="#discussions">Explore</a>
+            <a class="nav-link" href="#characters">Characters</a>
+            <a class="nav-link" href="#about">About</a>
+        </nav>
+        <button class="button button-primary header-join" type="button" data-open-composer>Start a discussion <span aria-hidden="true">↗</span></button>
+    </header>
+
+    <main>
+        <section class="hero" id="about">
+            <div class="hero-copy">
+                <p class="eyebrow"><span class="status-dot"></span> YOUR CORNER OF THE STORY</p>
+                <h1>Everyone<br>has <span class="accent-text">a favorite.</span></h1>
+                <p class="hero-description">All thoughts behind characters fictional or not. We wan't to hear it all.</p>
+                <div class="hero-actions">
+                    <a class="button button-primary" href="#discussions">Explore discussions <span aria-hidden="true">↓</span></a>
+                    <a class="text-link" href="#characters">Meet the characters <span aria-hidden="true">→</span></a>
+                </div>
+                <div class="community-note"><span class="avatar-stack" aria-hidden="true"><i>J</i><i>M</i><i>A</i></span><span>A thoughtful space for fans, by a fan.</span></div>
+            </div>
+            <div class="hero-art" aria-label="Akaza from Demon Slayer">
+                <div class="art-orbit orbit-one"></div>
+                <div class="art-orbit orbit-two"></div>
+                <div class="hero-image-wrap"><img src="akaza%20portrait.webp" alt="Portrait of Akaza"></div>
+                <div class="art-caption"><span class="caption-line"></span><span>CHARACTER SPOTLIGHT<br><strong>Akaza</strong> <span class="caption-work">· Demon Slayer</span></span></div>
+                <span class="art-sparkle sparkle-one" aria-hidden="true">✳</span>
+                <span class="art-sparkle sparkle-two" aria-hidden="true">✦</span>
+            </div>
+            <div class="hero-bottom-line"><span>GOOD STORIES STAY WITH US</span><span>01 — 04</span></div>
+        </section>
+
+        <section class="character-section section-shell" id="characters">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">THE CAST</p>
+                    <h2>Characters worth talking about<span class="accent-text">.</span></h2>
+                </div>
+                <button class="text-link see-all" type="button" data-clear-character>See all discussions <span aria-hidden="true">→</span></button>
+            </div>
+            <div class="character-grid" id="character-grid" aria-label="Choose a character to filter discussions"></div>
+        </section>
+
+        <section class="discussion-section section-shell" id="discussions">
+            <div class="section-heading discussion-heading">
+                <div>
+                    <p class="eyebrow">THE CONVERSATION</p>
+                    <h2>Fresh conversations<span class="accent-text">.</span></h2>
+                </div>
+                <button class="button button-primary desktop-compose" type="button" data-open-composer><span aria-hidden="true">＋</span> New discussion</button>
+            </div>
+
+            <div class="discussion-toolbar">
+                <div class="filter-tabs" role="group" aria-label="Filter discussions by type">
+                    <button class="filter-tab active" type="button" data-category="All">All <span class="tab-count" id="all-count"></span></button>
+                    <button class="filter-tab" type="button" data-category="Analysis">Analysis</button>
+                    <button class="filter-tab" type="button" data-category="Questions">Questions</button>
+                    <button class="filter-tab" type="button" data-category="Fan theories">Fan theories</button>
+                </div>
+                <div class="toolbar-controls">
+                    <label class="search-box">
+                        <span class="visually-hidden">Search discussions</span>
+                        <span aria-hidden="true">⌕</span>
+                        <input id="search-input" type="search" placeholder="Search conversations..." autocomplete="off">
+                    </label>
+                    <label class="sort-control"><span class="visually-hidden">Sort discussions</span>
+                        <select id="sort-select" aria-label="Sort discussions">
+                            <option value="recent">Most recent</option>
+                            <option value="popular">Most liked</option>
+                        </select>
+                    </label>
+                </div>
+            </div>
+            <p class="active-filter" id="active-filter" hidden></p>
+            <div class="discussion-list" id="discussion-list" aria-live="polite"></div>
+            <div class="empty-state" id="empty-state" hidden>
+                <span class="empty-icon" aria-hidden="true">✳</span>
+                <h3>No conversations found</h3>
+                <p>Try another search, or be the first to start this conversation.</p>
+                <button class="button button-secondary" type="button" data-open-composer>Start a discussion</button>
+            </div>
+        </section>
+
+        <section class="closing-banner section-shell">
+            <div class="closing-mark" aria-hidden="true">✳</div>
+            <div><p class="eyebrow">Show us your enthusiasm</p><h2>Who's your favorite character?</h2><p>All opinions are valuable</p></div>
+            <button class="button button-dark" type="button" data-open-composer>Start a discussion <span aria-hidden="true">↗</span></button>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <a class="wordmark footer-wordmark" href="#"><span class="wordmark-icon" aria-hidden="true">✳</span><span>character<span class="wordmark-light">club</span></span></a>
+        <p>Made for people to talk and debate about characters.</p>
+        <span class="footer-copy">© 2026 Character Club</span>
+    </footer>
+
+    <dialog class="composer-dialog" id="composer-dialog" aria-labelledby="composer-title">
+        <form class="composer-form" id="composer-form">
+            <div class="dialog-heading">
+                <div><p class="eyebrow">ADD YOUR OPINION</p><h2 id="composer-title">Start a discussion<span class="accent-text">.</span></h2></div>
+                <button class="icon-button dialog-close" type="button" aria-label="Close dialog" data-close-composer>×</button>
+            </div>
+            <label class="field-label" for="post-title">Give it a title</label>
+            <input class="form-input" id="post-title" name="title" maxlength="100" placeholder="What are you thinking about?" required>
+            <div class="field-row">
+                <div><label class="field-label" for="post-character">Character</label>
+                    <select class="form-input" id="post-character" name="character" required></select>
+                </div>
+                <div><label class="field-label" for="post-category">Conversation type</label>
+                    <select class="form-input" id="post-category" name="category">
+                        <option>Analysis</option><option>Questions</option><option>Fan theories</option>
+                    </select>
+                </div>
+            </div>
+            <label class="field-label" for="post-body">Your take</label>
+            <textarea class="form-input form-textarea" id="post-body" name="body" maxlength="1200" placeholder="Share your thoughts. Good conversations start with a point of view..." required></textarea>
+            <label class="spoiler-toggle"><input type="checkbox" name="spoiler"><span class="custom-checkbox" aria-hidden="true"></span><span>Mark as containing spoilers</span></label>
+            <p class="form-error" id="form-error" role="alert" hidden></p>
+            <button class="button button-primary submit-button" type="submit">Post discussion <span aria-hidden="true">↗</span></button>
+        </form>
+    </dialog>
+</body>
+</html>
